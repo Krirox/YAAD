@@ -69,6 +69,10 @@ The same twenty lines were then spoken by Timbre’s Yashvi, a conversational ca
 
 On that noisy line Ganpat Rao came back as गणपत राव and the record matched. Tularam Verma came back as तुलाराम वर्मा, with Rs 5,00,000, and the record matched. The one noisy record miss is the long Khairthal sentence: the village came back as हेड and “do lakh” as दूल्हा. Clear new spellings of the same names are folded. जानपतरा is not. Notes are in `audio/acted/SCORES.txt`.
 
+## The 60-second film
+
+`film/yaad-60.mp4` is 1920×1080 and runs 60.00 seconds. It shows the empty policy-number form, the sentence, the Alwar Rs 20,000 card and the Sita Ram card going grey while the Khairthal life policy stays, then Timbre’s Hindi answer, then the practice-index banner with `#GnaniAI` and `#GreatIndianAIInternshipChallenge`. The picture is drawn from the same search the screen uses. The sound is `audio/hindi-answer.wav`, with no music added. `python -m yaad.film` cuts it again. The times are in `film/CUT.txt`.
+
 ## Contest facts that bind the build
 
 One entry. Solo or two people. Deadline 11:59 PM IST, 10 November 2026. Synthetic audio only: no real phone numbers, account numbers, Aadhaar, PAN, or anyone’s real calls. Post the 60-second film before the email submission, tag Gnani, and keep the post live. Hashtags: `#GnaniAI` and `#GreatIndianAIInternshipChallenge`.

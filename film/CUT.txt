@@ -1,0 +1,7 @@
+Yaad. 1920x1080, 24 fps, 60 seconds. No music.
+Audio is audio/hindi-answer.wav (28.09s), Timbre Hindi, starting at 21.91s.
+0.00–6.00  The policy-number form. The field stays empty.
+6.00–13.00  The sentence she can say.
+13.00–21.91  Three cards. Rs 20,000 and Sita Ram go grey. The Khairthal life policy stays.
+21.91–50.00  Timbre speaks the Hindi answer, including the practice-list line.
+50.00–60.00  The banner, then #GnaniAI and #GreatIndianAIInternshipChallenge.

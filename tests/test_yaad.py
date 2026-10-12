@@ -5,6 +5,7 @@ from yaad.letters import to_latin
 from yaad.answer import speakable
 from yaad.clips import CLIPS
 from yaad.evon import EvonNotReady, search_with_evon
+from yaad.film import card_row, timeline
 import array
 import io
 import wave
@@ -198,6 +199,23 @@ class WavTests(unittest.TestCase):
         fixed = fix_wav_sizes(raw)
         self.assertEqual(int.from_bytes(fixed[4:8], "little"), len(fixed) - 8)
         self.assertEqual(int.from_bytes(fixed[40:44], "little"), len(payload))
+
+
+class FilmTests(unittest.TestCase):
+    def test_the_cut_is_sixty_seconds_and_greys_the_two_lookalikes(self):
+        marks = timeline(28.09)
+        self.assertEqual(marks["duration"], 60.0)
+        self.assertLess(marks["form_end"], marks["sentence_end"])
+        self.assertLess(marks["sentence_end"], marks["speech_start"])
+        self.assertAlmostEqual(marks["banner_start"], marks["speech_start"] + 28.09, places=2)
+        self.assertAlmostEqual(marks["banner_start"] + marks["banner"], 60.0, places=2)
+        found = search_memory(SAMPLE)
+        row = card_row(found["shown"], found["winner_id"])
+        self.assertEqual(row[0]["amount_inr"], 20000)
+        self.assertEqual(row[0]["place"], "Alwar")
+        self.assertEqual(row[1]["id"], "life-ram-singh-khairthal")
+        self.assertEqual(row[2]["person"], "Sita Ram")
+        self.assertEqual(row[2]["amount_inr"], 200000)
 
 
 class EvonTests(unittest.TestCase):
