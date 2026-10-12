@@ -1,0 +1,8 @@
+Timbre rehearsal of the twenty scripted memories. Not acted audio.
+Prisma wrote Devanagari. The ranker folds that back to Latin before it scores.
+clean: right record 12 / 12, amount 19 / 19, refusal 5 / 5
+noisy: right record 10 / 12, amount 17 / 19, refusal 5 / 5
+MISS noisy 06 expect match got refuse amount 100000 want 100000: जानपतरा नाशिक दी एजेंट सैड अबाउट एकलाक
+MISS noisy 07 expect match got match amount 800000 want 100000: मुरुगन पिल्लई इन मदुरै एन एजेंट केम टू दी हाउस अबाउट 8,00,000
+MISS noisy 09 expect match got refuse amount 500000 want 500000: सुलरम वर्मा ऑफ़ बिलासपुर एन एजेंट 5,00,000
+MISS noisy 13 expect question got question amount None want 200000: रामसिंह खैरथौल दूल्हा

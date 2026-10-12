@@ -1,0 +1,17 @@
+Timbre Yashvi speaks the twenty memories at speed 0.86. Synthetic caller, not a microphone.
+Prisma writes Devanagari. Clear spellings of the same names are folded. A destroyed name such as जानपतरा is not.
+The Poorvi rehearsal to beat on the noisy line: right record 10 / 12, amount 17 / 19, refusal 5 / 5.
+Noisy name misses on that rehearsal: Ganpat Rao heard as जानपतरा, Tularam Verma heard as सुलरम.
+clean: right record 12 / 12, amount 17 / 19, refusal 5 / 5
+noisy 8 kHz: right record 11 / 12, amount 10 / 19, refusal 5 / 5
+MISS clean 11 expect match got match amount None want 200000: निर्मला जोशी, प्रयागराज, एन एजेंट ढूलक।
+MISS clean 13 expect question got question amount None want 200000: राम सिंह खैरथल ढुलाक।
+MISS noisy 00 expect match got refuse amount None want 200000: माय फादर राम सिंह विलेज हेड एन एजेंट यूज़्ड टू कम टू दी हाउस बिफोर दुशहरा आई थिंक इट वास दूल्हा आई डोंट नो द कम्पनी
+MISS noisy 01 expect match got match amount None want 200000: सीताराम इन खैरथल इट वास् ए म्यूचवल फंड दूल्हा
+MISS noisy 06 expect match got match amount None want 100000: गणपत राव नाशिक दी एजेंट सैड अबाउट एट ल
+MISS noisy 07 expect match got match amount None want 100000: मुरुगन पिल्लाई इन मदुरै एन एजेंट केम टू दी हाउस अबाउट ए क्लैर
+MISS noisy 10 expect match got match amount None want 150000: पद्मा हिगदे इन मैसूर दी एजेंट सैड देवला
+MISS noisy 11 expect match got match amount None want 200000: निर्मला जोशी प्रयाग एन एजेंट दूल्हा
+MISS noisy 13 expect question got question amount None want 200000: राम सिंह खैरथल दूल्हा
+MISS noisy 14 expect question got refuse amount None want 200000: राम सिंह ऑफ़ हेरथल दी मनी वास चूल्हा
+MISS noisy 16 expect refuse got refuse amount None want 500000: परुल व्यास इन पोर्टलैंड 5

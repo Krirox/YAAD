@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaad</title>
+  <link rel="stylesheet" href="/static/yaad.css">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Practice index · not a payment</p>
+    <h1>Yaad</h1>
+    <p class="deck">She speaks what she remembers. The call looks for the money.</p>
+  </header>
+
+  <main>
+    <p class="banner" role="note">Practice index of 50 invented records. Real problem. Yaad does not collect money, an OTP, or a transfer.</p>
+
+    <form id="memory-form" action="/api/search" method="post">
+      <fieldset>
+        <legend>Language of the answer</legend>
+        <label><input type="radio" name="language" value="hi-en" checked> Hinglish</label>
+        <label><input type="radio" name="language" value="hi-IN"> Hindi</label>
+        <label><input type="radio" name="language" value="ta-IN"> Tamil</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="transcript">What she remembers</label>
+        <textarea id="transcript" name="transcript" rows="5" required spellcheck="true" enterkeyhint="done" aria-describedby="transcript-help"></textarea>
+        <p id="transcript-help" class="hint">A name, a place, and an amount are enough. “Do lakh” is a number.</p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="search-button">Search this memory</button>
+        <button type="button" id="sample-button">Use the sample sentence</button>
+        <button type="button" id="record-button">Record</button>
+        <label class="upload">
+          Upload audio
+          <input id="audio-file" name="audio_file" type="file" accept=".wav,.mp3,.ogg,.flac,.m4a,audio/*">
+        </label>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="results" aria-live="polite" aria-label="Search result"></section>
+
+    <section id="speech-block" hidden>
+      <h2>What she hears</h2>
+      <p id="speech"></p>
+      <div class="actions">
+        <button type="button" id="speak-button">Speak with Timbre</button>
+      </div>
+      <audio id="player" controls></audio>
+    </section>
+  </main>
+
+  <footer>
+    <p id="engines">Prisma listens when a key is set. The ranker is local until Evon weights are loaded. Timbre answers.</p>
+  </footer>
+
+  <script src="/static/yaad.js"></script>
+</body>
+</html>
