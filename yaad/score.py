@@ -38,6 +38,7 @@ def evaluate(clips: list[dict] | None = None) -> dict:
     match_hits = match_total = 0
     amount_hits = amount_total = 0
     refuse_hits = refuse_total = 0
+    question_hits = question_total = 0
     rows = []
     for clip in clips:
         found = search_memory(clip["text"])
@@ -45,6 +46,10 @@ def evaluate(clips: list[dict] | None = None) -> dict:
             match_total += 1
             ok = found["winner_id"] == _expected_id(clip)
             match_hits += int(ok)
+        if clip["status"] == "question":
+            question_total += 1
+            ok = found["status"] == "question" and found["winner_id"] is None
+            question_hits += int(ok)
         if clip["status"] == "refuse":
             refuse_total += 1
             ok = found["status"] == "refuse"
@@ -58,6 +63,7 @@ def evaluate(clips: list[dict] | None = None) -> dict:
         "clips": len(clips),
         "right_record_first": {"hit": match_hits, "of": match_total},
         "amount_exact": {"hit": amount_hits, "of": amount_total},
+        "one_question": {"hit": question_hits, "of": question_total},
         "correct_refusal": {"hit": refuse_hits, "of": refuse_total},
         "rows": rows,
     }
@@ -67,10 +73,12 @@ def main() -> None:
     report = evaluate()
     record = report["right_record_first"]
     amount = report["amount_exact"]
+    question = report["one_question"]
     refusal = report["correct_refusal"]
     print(f"scripted memories: {report['clips']}")
     print(f"right record first: {record['hit']} / {record['of']}")
     print(f"amount exact: {amount['hit']} / {amount['of']}")
+    print(f"one question kept: {question['hit']} / {question['of']}")
     print(f"correct refusal: {refusal['hit']} / {refusal['of']}")
     for row in report["rows"]:
         if row["expect"] != row["got"]:

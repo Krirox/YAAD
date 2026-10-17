@@ -54,11 +54,13 @@ function render(payload) {
       const card = document.createElement("article");
       card.className = row.winner ? "card winner" : "card foil";
       const title = document.createElement("h3");
-      title.textContent = row.winner ? `${row.person} — this one` : row.person;
+      title.textContent = row.winner ? `${row.person} — this one` : `${row.person} — not chosen`;
       const meta = document.createElement("p");
       meta.textContent = `${KIND[row.kind] || row.kind} · ${row.place}, ${row.state} · Rs ${formatInr(row.amount_inr)}`;
       const why = document.createElement("p");
-      why.textContent = row.reasons.length ? `Because: ${row.reasons.join(", ")}` : "Close, and not chosen.";
+      why.textContent = row.winner
+        ? (row.reasons.length ? `Because: ${row.reasons.join(", ")}` : "This record fits.")
+        : (row.reasons.length ? `Not chosen. Close because: ${row.reasons.join(", ")}` : "Not chosen.");
       card.append(title, meta, why);
       results.append(card);
     });

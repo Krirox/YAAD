@@ -12,9 +12,11 @@ import wave
 
 from yaad.gnani import fix_wav_sizes
 from yaad.phone import to_phone
+from fastapi.testclient import TestClient
+
+from yaad.app import app
 from yaad.score import evaluate, evaluate_heard
 from yaad.records import RECORDS
-from yaad.score import evaluate
 from yaad.search import search_memory
 
 SAMPLE = (
@@ -149,8 +151,70 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(len(CLIPS), 20)
         report = evaluate()
         self.assertEqual(report["right_record_first"], {"hit": 12, "of": 12})
+        self.assertEqual(report["one_question"], {"hit": 3, "of": 3})
         self.assertEqual(report["correct_refusal"], {"hit": 5, "of": 5})
         self.assertEqual(report["amount_exact"]["hit"], report["amount_exact"]["of"])
+
+
+class ScreenTests(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(app)
+
+    def test_health_does_not_pretend_evon_is_loaded(self):
+        health = self.client.get("/api/health").json()
+        self.assertEqual(health["records"], 50)
+        self.assertEqual(health["search"], "local")
+        self.assertEqual(health["evon"], "not-loaded")
+        self.assertIn(health["prisma"], ("ready", "missing-key"))
+        self.assertEqual(health["prisma"], health["timbre"])
+
+    def test_the_page_says_this_is_not_a_payment(self):
+        page = self.client.get("/")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("Practice index", page.text)
+        self.assertIn("does not collect money", page.text)
+        script = self.client.get("/static/yaad.js")
+        self.assertEqual(script.status_code, 200)
+        self.assertIn("not chosen", script.text)
+
+    def test_an_empty_memory_is_refused_before_any_search(self):
+        empty = self.client.post("/api/search", json={"transcript": "   "})
+        self.assertEqual(empty.status_code, 400)
+        self.assertIn("remember", empty.json()["detail"].lower())
+        silent = self.client.post("/api/speak", json={"text": "  "})
+        self.assertEqual(silent.status_code, 400)
+        blank = self.client.post("/api/listen", files={"audio_file": ("memory.wav", b"", "audio/wav")})
+        self.assertEqual(blank.status_code, 400)
+
+    def test_the_sample_stays_local_and_leaves_the_lookalikes_unchosen(self):
+        body = self.client.post("/api/search", json={"transcript": SAMPLE, "language": "hi-en"}).json()
+        self.assertEqual(body["engine"], "local")
+        self.assertEqual(body["status"], "match")
+        self.assertEqual(body["winner_id"], "life-ram-singh-khairthal")
+        self.assertIn("1 5 5 2 5 5", body["speech"])
+        self.assertIn("practice list", body["speech"])
+        self.assertIn("does not collect money", body["banner"])
+        flags = {row["id"]: row["winner"] for row in body["shown"]}
+        self.assertTrue(flags["life-ram-singh-khairthal"])
+        self.assertFalse(flags["bank-ram-singh-alwar"])
+        self.assertFalse(flags["mf-sita-ram-khairthal"])
+
+    def test_a_thin_memory_asks_and_an_unknown_one_refuses(self):
+        asked = self.client.post(
+            "/api/search",
+            json={"transcript": "Ram Singh, village Khairthal, around two lakh. I do not know the company."},
+        ).json()
+        self.assertEqual(asked["status"], "question")
+        self.assertIsNone(asked["winner_id"])
+        self.assertTrue(asked["question"])
+        self.assertTrue(all(row["winner"] is False for row in asked["shown"]))
+        refused = self.client.post(
+            "/api/search",
+            json={"transcript": "Farooq Sheikh in Barmer said teen hazaar."},
+        ).json()
+        self.assertEqual(refused["status"], "refuse")
+        self.assertEqual(refused["shown"], [])
+        self.assertIn("1 5 5 2 5 5", refused["speech"])
 
 
 class PhoneTests(unittest.TestCase):

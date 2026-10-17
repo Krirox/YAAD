@@ -53,6 +53,7 @@ Written sentences:
 
 - Right record first: 12 / 12
 - Amount exact: 19 / 19 (the one memory with no amount is the refusal “ask the time”)
+- One question kept: 3 / 3
 - Correct refusal: 5 / 5
 
 Timbre spoke the same twenty lines and Prisma listened. Hinglish comes back in Devanagari, and the ranker spells it back to Latin before it scores. This is a rehearsal, not a person on a phone.
