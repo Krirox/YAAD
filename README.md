@@ -2,7 +2,7 @@
 
 A phone call that searches unclaimed family money from a spoken memory.
 
-Rs 73,241 crore already belongs to Indian families. In March 2026 the Finance Ministry told Parliament the three piles: bank deposits Rs 60,518 crore (31 January 2026), insurance Rs 8,973.89 crore (28 February 2026), and mutual funds Rs 3,749.34 crore (the same day). A national drive, Your Money, Your Right, had already returned Rs 5,777 crore to people who could fill a form.
+Rs 73,241 crore already belongs to Indian families. In March 2026, the Finance Ministry told Parliament the three piles: bank deposits Rs 60,518 crore (31 January 2026), insurance Rs 8,973.89 crore (28 February 2026), and mutual funds Rs 3,749.34 crore (the same day). A national drive, Your Money, Your Right, had already returned Rs 5,777 crore to people who could fill a form.
 
 The daughter in the demo cannot. She knows her father, the village, that an agent used to come to the house, and that the amount was “do lakh.” UDGAM, Bima Bharosa, and SEBI’s MITRA ask for a bank, a policy number, a PAN, or a folio. IRDAI’s own unclaimed-assets booklet says that if the policy number is not known, visit the insurer’s office.
 
